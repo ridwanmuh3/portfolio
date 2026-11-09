@@ -6,12 +6,17 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { siteConfig } from './src/config.ts';
 import { mermaidPlugin } from './src/lib/mermaid-plugin.mjs';
 import { chromaMonokai } from './src/lib/monokai-theme.mjs';
+import { sitemapPlugin, singleSitemap } from './src/lib/sitemap.ts';
 
 // https://astro.build/config
 export default defineConfig({
   site: siteConfig.url,
   output: 'static',
   trailingSlash: 'ignore',
+
+  // Sitemap is generated from the built routes; `singleSitemap` keeps the
+  // public `/sitemap.xml` path that Hugo used (see src/lib/sitemap.ts).
+  integrations: [sitemapPlugin(), singleSitemap()],
 
   // Hugo's `defaultContentLanguageInSubdir = false`: English at the root,
   // Indonesian under `/id/`.
